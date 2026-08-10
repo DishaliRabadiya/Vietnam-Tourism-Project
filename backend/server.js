@@ -6,6 +6,7 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const destinationRoutes = require("./routes/destinationRoutes");
+const hotelRoutes = require("./routes/hotelRoutes");
 
 dotenv.config();
 
@@ -22,7 +23,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/admin",adminRoutes);
 app.use("/api/destinations", destinationRoutes);
-
+app.use("/api/hotels", hotelRoutes);
 // Test route
 app.get("/", (req, res) => {
   res.json({
