@@ -10,19 +10,13 @@ const {
 
 const router = express.Router();
 
-
-//Get All Packages
-router.get("/",getAllPackages);
-
 const authMiddleware = require("../middleware/authMiddleware");
 const roleMiddleware = require("../middleware/roleMiddleware");
 
 
-//Get Single Package
-router.get("/",getPackageById);
-
-// Create Package
-router.post("/", createPackage);
+// Public routes
+router.get("/", getAllPackages);
+router.get("/:id", getPackageById);
 
 // ADMIN routes
 router.post(

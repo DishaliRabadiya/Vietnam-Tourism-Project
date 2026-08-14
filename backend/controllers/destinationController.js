@@ -1,4 +1,5 @@
 const Destination = require("../models/Destination");
+const { resolvePlaceImage } = require("../utils/imageHelper");
 
 // Create Destination - ADMIN only
 const createDestination = async (req, res) => {
@@ -21,11 +22,13 @@ const createDestination = async (req, res) => {
       });
     }
 
+    const finalImage = resolvePlaceImage({ name, city, image });
+
     const destination = await Destination.create({
       name,
       city,
       description,
-      image,
+      image: finalImage,
       category,
       location,
       bestTimeToVisit,

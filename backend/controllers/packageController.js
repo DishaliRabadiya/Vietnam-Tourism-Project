@@ -1,6 +1,7 @@
 const Package = require("../models/Package");
 const Destination = require("../models/Destination");
 const Hotel = require("../models/Hotel");
+const { resolvePlaceImage } = require("../utils/imageHelper");
 
 // Create Package - ADMIN only
 const createPackage = async (req, res) => {
@@ -65,12 +66,19 @@ const createPackage = async (req, res) => {
       }
     }
 
+    const finalImage = resolvePlaceImage({
+      title,
+      name: destinationExists.name,
+      city: destinationExists.city,
+      image,
+    });
+
     // Create package
     const tourPackage = await Package.create({
       title,
       destination,
       description,
-      image,
+      image: finalImage,
       durationDays,
       durationNights,
       price,
@@ -97,7 +105,12 @@ const createPackage = async (req, res) => {
 // Get All Packages
 const getAllPackages = async (req, res) => {
   try {
-    const packages = await Package.find()
+    const filter = {};
+    if (req.query.destination) {
+      filter.destination = req.query.destination;
+    }
+
+    const packages = await Package.find(filter)
       .populate("destination")
       .populate("hotels")
       .sort({ createdAt: -1 });
@@ -128,7 +141,7 @@ const getPackageById = async (req, res) => {
         "name city image pricePerNight rating amenities address"
       );
 
-    if (!tourPackage || !tourPackage.isActive) {
+    if (!tourPackage || tourPackage.isActive === false) {
       return res.status(404).json({
         message: "Package not found",
       });

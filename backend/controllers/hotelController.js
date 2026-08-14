@@ -1,5 +1,6 @@
 const Hotel = require("../models/Hotel");
 const Destination = require("../models/Destination");
+const { resolvePlaceImage } = require("../utils/imageHelper");
 
 // Create Hotel - ADMIN only
 const createHotel = async (req, res) => {
@@ -50,13 +51,15 @@ const createHotel = async (req, res) => {
       });
     }
 
+    const finalImage = resolvePlaceImage({ name, city, image });
+
     // Create hotel
     const hotel = await Hotel.create({
       name,
       city,
       destination,
       description,
-      image,
+      image: finalImage,
       pricePerNight,
       rating,
       totalRooms,
